@@ -1,0 +1,184 @@
+Course: COP 4331 – Object-Oriented Design
+Final Project Report – Milestone #3
+Platform: Java Swing Desktop Application
+
+Team Members:
+
+Student 1 - Charlie Holder 
+
+
+1. Introduction
+
+LifeLedger is a Java-based desktop personal finance manager designed using Object-Oriented Design principles, Model–View–Controller (MVC) architecture, and multiple design patterns. The application allows users to manage financial accounts, track income and expenses, define monthly budgets, view reports, and set reminders for upcoming bills.
+The goal of this project is to demonstrate mastery of software design, UML modeling, design patterns, programming by contract, unit testing, and team-based software development.
+
+2. Final Requirements Specification
+2.1 Functional Requirements
+
+FR-1 The system shall allow the user to create, edit, and delete accounts.
+FR-2 The system shall allow the user to add, edit, and delete transactions.
+FR-3 The system shall automatically update balances.
+FR-4 The system shall support budget tracking by category.
+FR-5 The system shall display budget usage.
+FR-6 The system shall generate spending reports.
+FR-7 The system shall manage bill reminders.
+FR-8 The system shall persist all data.
+FR-9 The system shall restore saved data on startup.
+FR-10 The system shall organize transactions by category.
+
+2.2 Non-Functional Requirements
+
+The system shall load in under 5 seconds.
+The system shall support Windows, macOS, and Linux.
+The system shall be reliable and prevent data corruption.
+The system shall be built entirely using Java.
+
+
+3. Final Design Specification
+3.1 MVC Architecture
+
+Model Layer:
+Account
+Transaction
+Budget
+Reminder
+FinanceModel
+
+View Layer:
+MainFrame
+AccountListView
+TransactionTableView
+BudgetPanel
+ReportPanel
+ReminderPanel
+
+Controller Layer:
+MainController
+AccountController
+TransactionController
+BudgetController
+ReportController
+ReminderController
+
+3.2 Design Patterns Used
+1. Observer Pattern
+Allows automatic updates from Model to Views.
+
+2. Strategy Pattern
+Used for modular report generation.
+
+3. Command Pattern
+Encapsulates transaction actions and supports undo/redo.
+
+4. Singleton Pattern
+Used for AppConfig and File Repository.
+
+5. Repository (DAO) Pattern
+
+Separates persistence logic from business logic.
+
+
+5. Implementation Overview
+5.1 Package Structure
+cop4331.lifeledger
+ ├── model
+ ├── view
+ ├── controller
+ ├── persistence
+ ├── util
+
+5.2 Programming by Contract
+
+Example method:
+
+/**
+ * @pre account != null
+ * @post account balance updated
+ */
+public void addTransaction(Account account, Transaction transaction);
+
+6. Unit Testing
+
+JUnit tests validate the correctness of:
+
+Account balance calculations
+Budget threshold logic
+Transaction validation
+Persistence saving/loading
+Model update notifications
+
+Test Classes:
+
+AccountTest.java
+FinanceModelTest.java
+BudgetTest.java
+
+
+
+7. Demo Description
+
+The application demo demonstrates:
+
+Creating an account
+Adding income and expenses
+Defining monthly budgets
+Viewing budget alerts
+Generating reports
+Managing reminders
+Saving and loading data
+
+
+8. Deployment Instructions (readme.txt)
+LifeLedger – Personal Finance Manager
+
+Requirements:
+- Java 17+
+
+To Run:
+1. Open terminal
+2. Navigate to /dist
+3. Run: java -jar LifeLedger.jar
+
+Folders:
+- src/: source code
+- docs/: PDFs
+- javadocs/: API documentation
+- tests/: unit tests
+
+Authors:
+Charlie
+
+9. GitHub & Submission Information
+
+Private GitHub repository shared with instructor: icardei
+
+Repository includes:
+
+Source code
+Documents
+Javadocs
+JUnit tests
+Demo video link
+
+
+
+10. Team Contributions
+Team Member	Contribution
+Charlie Holder = 	MVC Architecture, Controller Logic
+Charlie Holder = 	UML Diagrams, Design Patterns
+Charlie Holder = 	Unit Testing, Persistence
+Charlie Holder = 	GUI Development, Reports
+
+11. Conclusion
+
+LifeLedger successfully demonstrates:
+
+Object-Oriented Design
+MVC Architecture
+Multiple Design Patterns
+Programming by Contract
+Unit Testing
+Team-based development
+Professional documentation standards
+Future work may include cloud synchronization, mobile support, and advanced analytics.
+

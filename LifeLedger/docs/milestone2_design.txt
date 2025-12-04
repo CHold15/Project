@@ -1,0 +1,278 @@
+Course: COP 4331 – Object-Oriented Design
+Milestone #2: Design Specification
+Platform: Java Swing Desktop Application
+
+Team Members:
+Student 1 – Charlie Holder 
+
+
+
+1. Introduction
+This document presents the Design Specification for LifeLedger, a Java-based personal finance manager. This document expands upon the approved Requirements Specification from Milestone #1 and incorporates instructor feedback. It defines the overall software architecture, the Model–View–Controller (MVC) structure, the UML design, and the design patterns used throughout the application.
+The purpose of this document is to provide a clear blueprint for implementation.
+
+2. Updated Application Requirements
+
+Based on instructor feedback from Milestone #1, the following updates were made:
+Clarified separation of concerns between user interface and business logic using MVC.
+Added explicit persistence requirements via repository classes.
+Explicitly defined budget calculations at the category and monthly level.
+Enhanced error handling for invalid transactions.
+All other functional and non-functional requirements from Milestone #1 remain valid and are included in the Final Report.
+
+3. Overall System Architecture (MVC)
+
+LifeLedger follows the Model–View–Controller (MVC) architectural pattern.
+
+3.1 Model Layer
+
+Responsible for:
+Storing application data
+Performing business logic
+Managing transactional integrity
+
+
+
+Key Model Classes:
+
+FinanceModel
+Account
+Transaction
+Budget
+Reminder
+Category
+
+3.2 View Layer (Swing GUI)
+
+Responsible for:
+Displaying data to the user
+Capturing user inputs
+Rendering charts and tables
+
+Key View Classes:
+MainFrame
+AccountListView
+TransactionTableView
+BudgetPanel
+ReportPanel
+ReminderPanel
+
+3.3 Controller Layer
+
+Responsible for:
+Receiving UI events
+Calling appropriate model methods
+Coordinating between Views and Model
+
+Key Controller Classes:
+MainController
+AccountController
+TransactionController
+BudgetController
+ReportController
+ReminderController
+
+
+4. Design Patterns Used (Minimum FIVE)
+
+The following five design patterns are used in a non-trivial manner:
+
+4.1 Observer Pattern
+
+Purpose: Automatically update GUI components when the model changes.
+Subject: FinanceModel
+
+Observers:
+AccountListView
+TransactionTableView
+BudgetPanel
+ReportPanel
+
+Benefits:
+
+Loose coupling between business logic and GUI
+Automatic screen refresh after data updates
+
+4.2 Strategy Pattern
+
+Purpose: Allow different report generation methods.
+Strategy Interface: ReportStrategy
+
+Concrete Strategies:
+CategoryReportStrategy
+MonthlyReportStrategy
+AccountSummaryStrategy
+Context Class: ReportController
+
+Benefits:
+
+New reports can be added without modifying existing logic
+Supports Open–Closed Principle
+
+4.3 Command Pattern
+
+Purpose: Encapsulate user actions and support undo/redo behavior.
+
+Command Interface: Command
+
+Concrete Commands:
+AddTransactionCommand
+EditTransactionCommand
+DeleteTransactionCommand
+Invoker: CommandManager
+Receiver: FinanceModel
+
+Benefits:
+
+Undo and redo capability
+Clear separation of UI actions and business execution
+
+4.4 Singleton Pattern
+
+Purpose: Ensure only one instance of configuration and persistence manager exists.
+Singleton Class: AppConfig
+Singleton Class: FileFinanceRepository
+
+Benefits:
+
+Prevents duplicate file access
+Ensures consistent configuration across application
+
+4.5 Repository (DAO) Pattern
+
+Purpose: Separate persistence logic from business logic.
+Repository Interface: FinanceRepository
+Concrete Implementation: FileFinanceRepository
+
+Benefits:
+
+Data storage logic is isolated
+Supports future extensions (database, cloud, etc.)
+
+5. UML Class Diagram (Textual Description)
+
+This UML Class Diagram will be drawn using Violet UML Editor or an online UML tool.
+
+5.1 Core Model Classes
+Account
+name : String
+type : String
+balance : BigDecimal
+transactions : List<Transaction>
++addTransaction(Transaction)
++removeTransaction(Transaction)
+
+Transaction
+date : LocalDate
+amount : BigDecimal
+type : TransactionType
+category : Category
+description : String
+
+Budget
+month : YearMonth
+category : Category
+limitAmount : BigDecimal
+
+Reminder
+description : String
+dueDate : LocalDate
+amount : BigDecimal
+paid : boolean
+FinanceModel
+accounts : List<Account>
+budgets : List<Budget>
+reminders : List<Reminder>
++addAccount(Account)
++addTransaction(Account, Transaction)
++getSpendingByCategory()
++notifyObservers()
+
+5.2 Persistence Classes
+FinanceRepository (Interface)
++save(FinanceModelData)
++load() : FinanceModelData
+
+FileFinanceRepository (Implements FinanceRepository)
+filePath : String
+
+5.3 Controllers
+MainController
+AccountController
+TransactionController
+BudgetController
+ReportController
+ReminderController
+
+5.4 Views
+MainFrame (JFrame)
+AccountListView (Observer)
+TransactionTableView (Observer)
+BudgetPanel (Observer)
+ReportPanel (Observer)
+ReminderPanel (Observer)
+
+6. UML Sequence Diagrams
+6.1 UC-2 Record Transaction – Sequence Flow
+Objects:
+User → TransactionTableView → TransactionController → FinanceModel → Account → Observers
+
+Steps:
+User clicks “Add Transaction”
+View collects input
+Controller validates input
+Model updates account
+Model notifies observers
+Views refresh
+
+6.2 UC-1 Create Account – Sequence Flow
+
+User → AccountListView → AccountController → FinanceModel → Observer Views
+
+6.3 UC-4 Define Monthly Budget – Sequence Flow
+
+User → BudgetPanel → BudgetController → FinanceModel → Observers
+
+6.4 UC-6 Generate Reports – Sequence Flow
+
+User → ReportPanel → ReportController → ReportStrategy → FinanceModel
+
+7. UML State Diagram
+7.1 Reminder State Diagram
+
+States:
+Scheduled
+DueSoon
+Overdue
+Paid
+
+Transitions:
+Scheduled → DueSoon (Approaching due date)
+DueSoon → Overdue (Past due date)
+Any State → Paid (User marks paid)
+
+8. Packaging Structure
+cop4331.lifeledger
+ ├── model
+ ├── view
+ ├── controller
+ ├── persistence
+ ├── patterns
+ └── util
+
+9. Programming by Contract (Design-Level)
+
+All public model methods specify:
+@pre conditions
+@post conditions
+@throws exceptions
+
+10. Team Contributions (Design Phase)
+Team Member	Responsibility
+Charlie Holder	=          UML Class Diagrams
+Charlie Holder	=	Sequence Diagrams
+Charlie Holder	=	Design Patterns
+Charlie Holder	=	Requirements Updates
+
+
+

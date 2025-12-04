@@ -1,0 +1,186 @@
+Placeholder: paste your Milestone 1 PDF text here.
+LifeLedger – Personal Finance Manager
+Course: COP 4331 – Object-Oriented Design
+Platform: Java Swing Desktop Application
+Team Members:
+Charlie Holder 
+
+1. Introduction
+1.1 Purpose
+The purpose of this document is to define the functional and non-functional requirements for LifeLedger, a desktop-based personal finance manager developed using Java and the Swing graphical user interface framework. This document serves as the formal requirements specification for Milestone #1 and will be used as the foundation for the design and implementation phases of the project.
+
+1.2 Scope
+LifeLedger is intended to help users manage their personal finances by tracking accounts, recording transactions, managing budgets, viewing spending reports, and setting bill reminders. The application is designed for individual users such as students and young professionals who want a simple and organized way to monitor their financial activity.
+
+The system will:
+Allow users to create and manage multiple financial accounts
+Track income and expense transactions
+Support monthly budgeting by spending category
+Generate spending reports and summaries
+Provide reminders for upcoming bills
+Store and retrieve all user data persistently
+The system will run as a standalone Java desktop application and will not require internet connectivity for core functionality.
+
+2. Actors
+2.1 Primary Actor
+
+User
+A person who uses the application to manage their personal financial data, including accounts, transactions, budgets, and reminders.
+
+2.2 Secondary Actor (Indirect)
+System Clock
+The operating system’s clock is used internally for date-based logic such as monthly budget calculations and bill reminders.
+
+3. Essential Use Cases (High-Level)
+UC-1: Create Account
+The user creates a new financial account with an initial balance.
+UC-2: Record Transaction
+The user records an income or expense transaction for a selected account.
+UC-3: Edit or Delete Transaction
+The user modifies or removes an existing transaction.
+UC-4: Define Monthly Budget
+The user sets spending limits for each category for the current month.
+UC-5: View Budget Status
+The user views how much they have spent versus their defined budget.
+UC-6: View Spending Reports
+The user views summaries and charts of spending by category and by date.
+UC-7: Manage Bill Reminders
+The user creates, edits, or deletes reminders for upcoming bills.
+UC-8: Save and Load Financial Data
+The system saves all user data and loads it on startup.
+
+4. Detailed Use Case Descriptions
+UC-1: Create Account
+
+Primary Actor: User
+Goal: To create a new financial account
+Preconditions:
+The application is running
+
+Postconditions:
+A new account is stored in the system
+The account is visible in the account list
+Main Success Scenario:
+User clicks the “Add Account” button.
+System displays a form requesting account name, account type, and initial balance.
+User enters valid information and clicks “Save”.
+System validates the input data.
+System creates a new Account object.
+System adds the account to the account list.
+
+System updates the user interface to display the new account.
+
+Extensions:
+3a. Invalid input (empty name or negative balance):
+System displays an error message.
+User corrects input and retries.
+UC-2: Record Transaction
+
+Primary Actor: User
+Goal: To add a new income or expense transaction
+Preconditions:
+
+At least one account exists
+User has selected an account
+Postconditions:
+Transaction is saved
+Account balance is updated
+Main Success Scenario:
+User selects an account.
+User clicks “Add Transaction”.
+System displays a transaction form.
+User selects transaction type, enters amount, date, category, and description.
+User clicks “Save”.
+System validates the transaction.
+System creates a Transaction object.
+System associates it with the selected account.
+System updates the account balance.
+System refreshes the transaction list.
+
+Extensions:
+
+4a. Missing required fields: System displays error.
+4b. Invalid amount: System displays error.
+UC-3: Edit or Delete Transaction
+Primary Actor: User
+Goal: Modify or remove an existing transaction
+
+Main Success Scenario:
+User selects a transaction from the list.
+User clicks “Edit” or “Delete”.
+If editing, system displays the existing values for modification.
+User confirms changes.
+System updates or deletes the transaction.
+Account balance is recalculated.
+
+UC-4: Define Monthly Budget
+Primary Actor: User
+Goal: Set a spending limit for a category
+Main Success Scenario:
+User navigates to the Budget screen.
+User selects a category.
+User enters a monthly spending limit.
+User saves the budget.
+System stores the budget.
+
+UC-5: View Budget Status
+Primary Actor: User
+Goal: Monitor spending compared to budget
+Main Success Scenario:
+User opens the Budget screen.
+System displays each category with spending vs. assigned budget.
+System highlights categories that exceed limits.
+
+UC-6: View Spending Reports
+Primary Actor: User
+Goal: Visualize spending trends
+Main Success Scenario:
+User opens Reports screen.
+User selects report type (by category or by month).
+System generates a chart or summary.
+System displays the report.
+
+UC-7: Manage Bill Reminders
+Primary Actor: User
+Goal: Track upcoming bills
+Main Success Scenario:
+User clicks “Add Reminder”.
+User enters description, due date, and amount.
+User saves reminder.
+
+System stores the reminder and monitors its due date.
+
+UC-8: Save and Load Financial Data
+Primary Actor: System
+Main Success Scenario:
+System saves all accounts, transactions, budgets, and reminders to disk on exit.
+System loads all saved data when the application starts.
+
+5. Functional Requirements
+
+FR-1: The system shall allow the user to create, edit, and delete financial accounts.
+FR-2: The system shall allow the user to add, edit, and delete transactions.
+FR-3: The system shall automatically update account balances when transactions change.
+FR-4: The system shall allow the user to define monthly budgets by category.
+FR-5: The system shall compute and display budget usage in real time.
+FR-6: The system shall generate spending reports.
+FR-7: The system shall provide bill reminder functionality.
+FR-8: The system shall persist all financial data locally.
+FR-9: The system shall restore saved data on startup.
+FR-10: The system shall support multiple categories for transactions.
+
+6. Non-Functional Requirements
+
+NFR-1 (Usability): The interface shall be intuitive and easy to navigate.
+NFR-2 (Performance): The system shall load within 5 seconds with up to 10,000 transactions.
+NFR-3 (Reliability): The system shall not lose saved data under normal conditions.
+NFR-4 (Portability): The system shall run on Windows, macOS, and Linux.
+NFR-5 (Maintainability): The application shall be structured using MVC and object-oriented principles.
+
+7. Assumptions and Constraints
+
+The application is intended for single-user usage.
+Internet connectivity is not required.
+Data is stored locally.
+Users are responsible for backing up their data.
+The system will be implemented entirely in Java.
